@@ -180,6 +180,18 @@ int ServerConnection(int sock, char* method, char* absolute_form, char* buffer, 
 
     int sfd = getSocketFD(host, "http");    // Connect to host
     if(sfd == -1) {
+        time_t currentTime;
+        time(&currentTime);
+        char error[200];
+        sprintf(error, 
+            "HTTP/1.1 404 Not Found\r\n"
+            "Server: Proxy-Kelvin\r\n"
+            "Date: %s\r\n"
+            "Content-Type: text/html\r\n\r\n"
+            "<h1>Resource not found</h1>",
+            ctime(&currentTime)
+        );
+        send_message(sock, error, strlen(error));
         printf(">ERROR: socket not found\n");
         return -1;
     }
