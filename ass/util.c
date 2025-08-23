@@ -28,6 +28,17 @@ char* skipLeadingWhitespace(char* str);
 int getSocketFD(char* host, char* type) {
     printf("Connecting to - %s\n", host);
 
+    char* port = type;
+    char* hostname = host;
+
+    /* Check if port is in hostname */
+    char* colon = strchr(host, ':');
+    if(colon != NULL) {
+        *colon = 0;
+        port = colon + 1;
+    }
+
+    printf("type/port -> %s\n", port);
     struct addrinfo hints;
     memset(&hints, 0, sizeof(hints));
     struct addrinfo *result, *rp;
@@ -38,7 +49,10 @@ int getSocketFD(char* host, char* type) {
     hints.ai_protocol = IPPROTO_TCP;
     hints.ai_flags = 0;
 
-    int s = getaddrinfo(host, type, &hints, &result);
+    printf("here\n");
+
+    int s = getaddrinfo(host, port, &hints, &result);
+    if (colon != NULL) *colon = ':';
     if (s != 0) {
         printf("ERROR - getaddrinfo: %s\n", gai_strerror(s));
         return -1;
