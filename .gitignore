@@ -1,13 +1,19 @@
-proxy
+.gitignore
 
-connection.o
+.vscode
 
-proxy.o
+ass/proxy
 
-util.o
+ass/connection.o
 
-server2.c
+ass/proxy.o
 
-server.c
+ass/util.o
 
-linkedlist.o
+ass/linkedlist.o
+
+ass/dll.o
+
+ass/ht.o
+
+ass/cache.o
