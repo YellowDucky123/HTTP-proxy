@@ -49,8 +49,6 @@ int getSocketFD(char* host, char* type) {
     hints.ai_protocol = IPPROTO_TCP;
     hints.ai_flags = 0;
 
-    printf("here\n");
-
     int s = getaddrinfo(host, port, &hints, &result);
     if (colon != NULL) *colon = ':';
     if (s != 0) {
